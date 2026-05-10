@@ -1,9 +1,12 @@
 import os
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, send_file
 import yt_dlp
 import requests
 from groq import Groq
 from dotenv import load_dotenv
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
+from reportlab.lib.styles import getSampleStyleSheet
+import io
 
 load_dotenv(dotenv_path=".env") 
 print("LOADED KEY:", os.getenv("GROQ_API_KEY"))
@@ -92,6 +95,41 @@ def process():
     output = summarize_and_generate(transcript)
 
     return jsonify({"result": output})
+
+@app.route("/download_pdf", methods=["POST"])
+def download_pdf():
+    try:
+        data = request.json
+        text = data.get("text", "")
+
+        pdf_buffer = generate_pdf(text)
+
+        return send_file(
+            pdf_buffer,
+            as_attachment=True,
+            download_name="summary.pdf",
+            mimetype="application/pdf"
+        )
+
+    except Exception as e:
+        return jsonify({"error": str(e)})
+
+def generate_pdf(text):
+    buffer = io.BytesIO()
+
+    doc = SimpleDocTemplate(buffer)
+    styles = getSampleStyleSheet()
+
+    content = []
+
+    for line in text.split("\n"):
+        content.append(Paragraph(line, styles["Normal"]))
+        content.append(Spacer(1, 10))
+
+    doc.build(content)
+
+    buffer.seek(0)
+    return buffer
 
 
 if __name__ == "__main__":

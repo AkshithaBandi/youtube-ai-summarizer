@@ -4,7 +4,9 @@
 [hidden] {
   display: none !important;
 }
-
+/* ─────────────────────────────────────────────
+   ROOT & RESET
+───────────────────────────────────────────── */
 :root {
   --bg:           #f9f7f4;
   --surface:      #ffffff;
@@ -476,6 +478,51 @@ body::after {
   background: var(--accent-light);
   border-color: var(--accent);
   color: var(--accent-dark);
+}
+
+/* Group wrapper for Copy + Download PDF */
+.result-action-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Download PDF button */
+.pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 6px 13px;
+  cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: 0 2px 6px rgba(74,124,89,.28);
+  white-space: nowrap;
+}
+
+.pdf-btn:hover:not(:disabled) {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(74,124,89,.38);
+}
+
+.pdf-btn:active:not(:disabled) { transform: translateY(0); }
+
+.pdf-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.pdf-btn.loading {
+  opacity: 0.75;
+  cursor: wait;
 }
 
 /* ─────────────────────────────────────────────

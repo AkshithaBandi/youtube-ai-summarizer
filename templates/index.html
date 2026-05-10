@@ -15,9 +15,9 @@
   <div class="bg-blob blob-1" aria-hidden="true"></div>
   <div class="bg-blob blob-2" aria-hidden="true"></div>
   <div class="bg-blob blob-3" aria-hidden="true"></div>
-
+ 
   <div class="page-wrapper">
-
+ 
     <!-- ── HEADER ── -->
     <header class="site-header">
       <div class="logo-mark" aria-hidden="true">
@@ -28,7 +28,7 @@
       </div>
       <span class="logo-text">SummaryAI</span>
     </header>
-
+ 
     <!-- ── HERO ── -->
     <main class="main-content">
       <section class="hero" aria-labelledby="hero-heading">
@@ -43,7 +43,7 @@
           Paste any YouTube link. Get a clean, readable summary and article — in seconds.
         </p>
       </section>
-
+ 
       <!-- ── INPUT CARD ── -->
       <section class="input-card" aria-label="URL input">
         <div class="input-group">
@@ -74,7 +74,7 @@
         </div>
         <p class="input-hint">Supports youtube.com and youtu.be links</p>
       </section>
-
+ 
       <!-- ── LOADING STATE ── -->
       <div id="loading-state" class="loading-state" hidden aria-live="polite" aria-label="Processing">
         <div class="loading-animation">
@@ -87,7 +87,7 @@
         <p class="loading-text">Analyzing video<span class="loading-dots"></span></p>
         <p class="loading-subtext">Fetching transcript · Summarizing · Writing article</p>
       </div>
-
+ 
       <!-- ── ERROR BANNER ── -->
       <div id="error-banner" class="error-banner" hidden role="alert">
         <span class="error-icon" aria-hidden="true">
@@ -100,7 +100,7 @@
         <span id="error-message">Something went wrong. Please try again.</span>
         <button class="error-close" id="error-close" aria-label="Close error">✕</button>
       </div>
-
+ 
       <!-- ── RESULT SECTION ── -->
       <section id="result-section" class="result-section" hidden aria-label="Summary result" aria-live="polite">
         <div class="result-header">
@@ -110,17 +110,27 @@
             </svg>
             Summary ready
           </div>
-          <button class="copy-btn" id="copy-btn" aria-label="Copy result to clipboard">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-            </svg>
-            Copy
-          </button>
+          <div class="result-action-group">
+            <button class="copy-btn" id="copy-btn" aria-label="Copy result to clipboard">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              Copy
+            </button>
+            <button class="pdf-btn" id="pdf-btn" aria-label="Download summary as PDF" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download PDF
+            </button>
+          </div>
         </div>
         <div class="result-body" id="result-body"></div>
       </section>
-
+ 
       <!-- ── FEATURE PILLS (shown when idle) ── -->
       <div class="feature-pills" id="feature-pills" aria-hidden="true">
         <span class="pill">📝 Instant summaries</span>
@@ -129,7 +139,7 @@
         <span class="pill">🎯 Key takeaways</span>
       </div>
     </main>
-
+ 
     <!-- ── FOOTER ── -->
     <footer class="site-footer">
       <p>Built with Flask &amp; AI · &copy; 2025 SummarAI</p>
