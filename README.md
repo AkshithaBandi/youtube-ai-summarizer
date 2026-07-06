@@ -1,16 +1,16 @@
-# 🎥 YouTube to Article Generator
+# 🎥 YouTube Video to Insightful Article & PDF Generator
 
-An AI-powered web application that transforms YouTube videos into well-structured articles and downloadable PDF reports using Google Gemini AI.
+An AI-powered web application that converts YouTube videos into structured, easy-to-read articles and downloadable PDF reports using the Groq API and Large Language Models (LLMs).
 
 ## 🚀 Features
 
-- Extract transcripts from YouTube videos
-- Generate detailed articles using Gemini AI
-- Download generated articles as PDFs
-- Clean and responsive web interface
-- Flask-based backend API
-- Error handling for unavailable transcripts
-- AI-generated insights and article structure
+- 🔗 Paste any YouTube video URL
+- 📝 Extracts video transcript
+- 🤖 Generates a detailed article using Groq LLMs
+- 📄 Creates downloadable PDF reports
+- ⚡ Fast AI inference with Groq
+- 🌐 User-friendly web interface
+- 📚 Well-structured output with headings and insights
 
 ---
 
@@ -22,23 +22,25 @@ An AI-powered web application that transforms YouTube videos into well-structure
 - JavaScript
 
 ### Backend
-- Python
 - Flask
 - Flask-CORS
+- Python
 
 ### AI & NLP
-- Google Gemini API (`google-genai`)
+- Groq API
+- Llama 3 / Gemma Models
 
 ### Utilities
-- ReportLab
 - YouTube Transcript API
+- ReportLab
+- Python-dotenv
 
 ---
 
 ## 📂 Project Structure
 
 ```text
-youtube-to-article/
+YOUTUBE-TO-ARTICLE/
 │
 ├── static/
 │   ├── script.js
@@ -61,14 +63,14 @@ youtube-to-article/
 
 ## ⚙️ Installation
 
-### 1. Clone the Repository
+### 1. Clone Repository
 
 ```bash
 git clone https://github.com/your-username/youtube-to-article.git
 cd youtube-to-article
 ```
 
-### 2. Create a Virtual Environment
+### 2. Create Virtual Environment
 
 ```bash
 python -m venv venv
@@ -76,13 +78,13 @@ python -m venv venv
 
 ### 3. Activate Virtual Environment
 
-**Windows**
+#### Windows
 
 ```bash
 venv\Scripts\activate
 ```
 
-**Mac/Linux**
+#### Mac/Linux
 
 ```bash
 source venv/bin/activate
@@ -96,32 +98,21 @@ pip install -r requirements.txt
 
 ---
 
-## 🔑 Gemini API Setup
+## 🔑 Environment Variables
 
-### Get API Key
-
-1. Visit Google AI Studio
-2. Generate a Gemini API Key
-3. Create a `.env` file in the project root
+Create a `.env` file in the project root:
 
 ```env
-GEMINI_API_KEY=your_api_key_here
+GROQ_API_KEY=your_groq_api_key
 ```
 
-### Load Environment Variables
+Get your API key from:
 
-```python
-from dotenv import load_dotenv
-import os
-
-load_dotenv()
-
-API_KEY = os.getenv("GEMINI_API_KEY")
-```
+https://console.groq.com/keys
 
 ---
 
-## ▶️ Running the Application
+## ▶️ Run the Application
 
 Start the Flask server:
 
@@ -129,7 +120,7 @@ Start the Flask server:
 python app.py
 ```
 
-The application will be available at:
+Application will run on:
 
 ```text
 http://127.0.0.1:5000
@@ -139,19 +130,16 @@ http://127.0.0.1:5000
 
 ## 📖 How It Works
 
-1. Paste a YouTube video URL.
-2. Click **Generate Article**.
-3. The application:
-   - Extracts the video transcript
-   - Sends transcript data to Gemini AI
-   - Generates a structured article
-   - Creates a downloadable PDF
-4. View the generated article.
-5. Download the PDF version.
+1. User enters a YouTube URL.
+2. Transcript is extracted from the video.
+3. Transcript is sent to Groq LLM.
+4. AI generates a structured article.
+5. PDF report is created automatically.
+6. User can read the article or download the PDF.
 
 ---
 
-## 🧠 AI Workflow
+## 🔄 Workflow
 
 ```text
 YouTube URL
@@ -160,13 +148,13 @@ YouTube URL
 Transcript Extraction
       │
       ▼
-Gemini AI Processing
+Groq AI Processing
       │
       ▼
-Article Generation
+Structured Article
       │
       ▼
-PDF Creation
+PDF Generation
       │
       ▼
 Download PDF
@@ -178,53 +166,64 @@ Download PDF
 
 ### Home Page
 
-Add a screenshot of your application's home page here.
+Add screenshot here
 
 ### Generated Article
 
-Add a screenshot showing the generated article.
+Add screenshot here
 
 ### PDF Output
 
-Add a screenshot of the generated PDF.
+Add screenshot here
+
+---
+
+## 🎯 Sample Output
+
+The generated article includes:
+
+- Title
+- Introduction
+- Main Content Sections
+- Key Insights
+- Summary
+- Conclusion
 
 ---
 
 ## 🔮 Future Enhancements
 
-- Multi-language support
+- Multi-language article generation
+- AI-generated blog titles
+- Keyword extraction
 - Dark mode
 - User authentication
 - Article history
-- Keyword extraction
-- Blog-style formatting
+- Cloud deployment
 - Chrome extension
 - Audio summary generation
-- Export to DOCX format
 
 ---
 
-## 🎯 Learning Outcomes
+## 💡 Learning Outcomes
 
 This project demonstrates:
 
-- Flask Web Development
-- REST API Design
-- Gemini API Integration
-- Natural Language Processing
+- Large Language Model Integration
 - Prompt Engineering
-- PDF Generation
+- NLP Applications
+- REST API Development
+- Flask Backend Development
 - Frontend-Backend Communication
-- Error Handling
-- Full-Stack Development
+- PDF Generation
+- Environment Variable Management
+- Full-Stack AI Development
 
 ---
 
-## 💼 Resume Description
+## 🏆 Resume Description
 
-**AI-Powered YouTube Article Generator**
-
-Developed a full-stack AI application that converts YouTube videos into structured articles and downloadable PDF reports using Google Gemini AI, Flask, and NLP techniques. Implemented transcript extraction, AI-based content generation, PDF export functionality, and frontend-backend integration.
+Developed an AI-powered web application that transforms YouTube videos into structured articles and downloadable PDF reports using Groq LLMs, Flask, and NLP techniques. Implemented transcript extraction, prompt engineering, PDF generation, and full-stack integration for an enhanced content consumption experience.
 
 ---
 
@@ -232,18 +231,6 @@ Developed a full-stack AI application that converts YouTube videos into structur
 
 **Akshitha Dhakshayani**
 
-B.Tech – Artificial Intelligence & Machine Learning  
-CMR University
-
-GitHub: https://github.com/your-username
-
-LinkedIn: https://linkedin.com/in/your-profile
+B.Tech – Artificial Intelligence & Machine Learning
 
 ---
-
-## 📜 License
-
-This project is licensed under the MIT License.
-
-Feel free to use, modify, and distribute this project for educational and personal purposes.
-
