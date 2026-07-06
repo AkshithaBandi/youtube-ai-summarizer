@@ -1,4 +1,4 @@
-# 🎥 YouTube Video to Insightful Article & PDF Generator
+<img width="953" height="437" alt="Screenshot 2026-07-06 122842" src="https://github.com/user-attachments/assets/2ea67a3c-3410-4322-86dd-899f71046389" /><img width="1908" height="859" alt="Screenshot 2026-04-07 145238" src="https://github.com/user-attachments/assets/11b8f3be-25eb-4339-8dcc-361ebea19e24" /># 🎥 YouTube Video to Insightful Article & PDF Generator
 
 An AI-powered web application that converts YouTube videos into structured, easy-to-read articles and downloadable PDF reports using the Groq API and Large Language Models (LLMs).
 
@@ -166,15 +166,16 @@ Download PDF
 
 ### Home Page
 
-Add screenshot here
+[Uploading Screenshot 2026-04-07 145238.png…]()
+
 
 ### Generated Article
 
-Add screenshot here
+<img width="953" height="437" alt="Screenshot 2026-07-06 122842" src="https://github.com/user-attachments/assets/d1f149af-4335-47c7-830a-c34e754e2d8f" />
 
 ### PDF Output
 
-Add screenshot here
+<img width="337" height="400" alt="Screenshot 2026-07-06 122921" src="https://github.com/user-attachments/assets/277179df-a51f-4fa8-b98f-8179b4148581" />
 
 ---
 
