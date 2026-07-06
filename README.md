@@ -1,56 +1,63 @@
-# 🎥 YouTube Video to Insightful Article & PDF Generator
+# 🎥 YouTube to Article Generator
 
-An AI-powered web application that converts YouTube videos into well-structured articles and downloadable PDF reports using Google Gemini AI.
+An AI-powered web application that transforms YouTube videos into well-structured articles and downloadable PDF reports using Google Gemini AI.
 
 ## 🚀 Features
 
-* Extracts transcripts from YouTube videos
-* Generates detailed articles using Gemini AI
-* Creates downloadable PDF reports
-* Clean and simple web interface
-* Handles long transcripts efficiently
-* REST API backend using Flask
+- Extract transcripts from YouTube videos
+- Generate detailed articles using Gemini AI
+- Download generated articles as PDFs
+- Clean and responsive web interface
+- Flask-based backend API
+- Error handling for unavailable transcripts
+- AI-generated insights and article structure
+
+---
 
 ## 🛠️ Tech Stack
 
 ### Frontend
-
-* HTML
-* CSS
-* JavaScript
+- HTML
+- CSS
+- JavaScript
 
 ### Backend
-
-* Python
-* Flask
-* Flask-CORS
+- Python
+- Flask
+- Flask-CORS
 
 ### AI & NLP
-
-* Google Gemini API (google-genai)
+- Google Gemini API (`google-genai`)
 
 ### Utilities
+- ReportLab
+- YouTube Transcript API
 
-* yt-dlp
-* ReportLab
+---
 
 ## 📂 Project Structure
 
 ```text
 youtube-to-article/
 │
-├── backend/
-│   ├── app.py
-│   ├── summarizer.py
-│   ├── pdf_generator.py
-│
-├── frontend/
-│   ├── index.html
+├── static/
 │   ├── script.js
+│   └── style.css
 │
+├── templates/
+│   └── index.html
+│
+├── venv/
+│
+├── .env
+├── .gitignore
+├── app.py
+├── Procfile
 ├── requirements.txt
 └── README.md
 ```
+
+---
 
 ## ⚙️ Installation
 
@@ -61,7 +68,7 @@ git clone https://github.com/your-username/youtube-to-article.git
 cd youtube-to-article
 ```
 
-### 2. Create Virtual Environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv venv
@@ -69,13 +76,13 @@ python -m venv venv
 
 ### 3. Activate Virtual Environment
 
-Windows:
+**Windows**
 
 ```bash
 venv\Scripts\activate
 ```
 
-Mac/Linux:
+**Mac/Linux**
 
 ```bash
 source venv/bin/activate
@@ -87,59 +94,62 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## 🔑 Configure Gemini API
+---
 
-1. Visit Google AI Studio.
-2. Generate a Gemini API Key.
-3. Open `backend/summarizer.py`.
-4. Replace:
+## 🔑 Gemini API Setup
 
-```python
-client = genai.Client(api_key="YOUR_GEMINI_API_KEY")
+### Get API Key
+
+1. Visit Google AI Studio
+2. Generate a Gemini API Key
+3. Create a `.env` file in the project root
+
+```env
+GEMINI_API_KEY=your_api_key_here
 ```
 
-with:
+### Load Environment Variables
 
 ```python
-client = genai.Client(api_key="YOUR_ACTUAL_API_KEY")
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+API_KEY = os.getenv("GEMINI_API_KEY")
 ```
+
+---
 
 ## ▶️ Running the Application
 
-### Start Backend
+Start the Flask server:
 
 ```bash
-cd backend
 python app.py
 ```
 
-Backend will run at:
+The application will be available at:
 
 ```text
-http://localhost:5000
+http://127.0.0.1:5000
 ```
 
-### Start Frontend
+---
 
-Open `frontend/index.html` using Live Server in VS Code.
-
-Frontend will run at:
-
-```text
-http://127.0.0.1:5500
-```
-
-## 📖 Usage
+## 📖 How It Works
 
 1. Paste a YouTube video URL.
-2. Click **Generate**.
+2. Click **Generate Article**.
 3. The application:
+   - Extracts the video transcript
+   - Sends transcript data to Gemini AI
+   - Generates a structured article
+   - Creates a downloadable PDF
+4. View the generated article.
+5. Download the PDF version.
 
-   * Extracts the video transcript
-   * Sends content to Gemini AI
-   * Generates a structured article
-   * Creates a downloadable PDF
-4. Read the generated article or download the PDF.
+---
 
 ## 🧠 AI Workflow
 
@@ -153,49 +163,87 @@ Transcript Extraction
 Gemini AI Processing
       │
       ▼
-Structured Article
+Article Generation
       │
       ▼
-PDF Generation
+PDF Creation
+      │
+      ▼
+Download PDF
 ```
 
-## 📸 Sample Output
+---
 
-The generated article includes:
+## 📸 Screenshots
 
-* Title
-* Introduction
-* Main Sections
-* Key Insights
-* Conclusion
+### Home Page
+
+Add a screenshot of your application's home page here.
+
+### Generated Article
+
+Add a screenshot showing the generated article.
+
+### PDF Output
+
+Add a screenshot of the generated PDF.
+
+---
 
 ## 🔮 Future Enhancements
 
-* Multi-language support
-* Dark mode UI
-* User authentication
-* Article history storage
-* Keyword extraction
-* Blog-style formatting
-* Chrome extension
-* Video-to-podcast generation
+- Multi-language support
+- Dark mode
+- User authentication
+- Article history
+- Keyword extraction
+- Blog-style formatting
+- Chrome extension
+- Audio summary generation
+- Export to DOCX format
 
-## 🏆 Learning Outcomes
+---
+
+## 🎯 Learning Outcomes
 
 This project demonstrates:
 
-* API Integration
-* Generative AI Applications
-* NLP Workflows
-* Flask Backend Development
-* Frontend-Backend Communication
-* PDF Generation
-* Error Handling
-* Full Stack Development
+- Flask Web Development
+- REST API Design
+- Gemini API Integration
+- Natural Language Processing
+- Prompt Engineering
+- PDF Generation
+- Frontend-Backend Communication
+- Error Handling
+- Full-Stack Development
+
+---
+
+## 💼 Resume Description
+
+**AI-Powered YouTube Article Generator**
+
+Developed a full-stack AI application that converts YouTube videos into structured articles and downloadable PDF reports using Google Gemini AI, Flask, and NLP techniques. Implemented transcript extraction, AI-based content generation, PDF export functionality, and frontend-backend integration.
+
+---
 
 ## 👩‍💻 Author
 
-Akshitha Dhakshayani
+**Akshitha Dhakshayani**
 
-B.Tech Artificial Intelligence & Machine Learning
+B.Tech – Artificial Intelligence & Machine Learning  
+CMR University
+
+GitHub: https://github.com/your-username
+
+LinkedIn: https://linkedin.com/in/your-profile
+
+---
+
+## 📜 License
+
+This project is licensed under the MIT License.
+
+Feel free to use, modify, and distribute this project for educational and personal purposes.
 
